@@ -43,12 +43,17 @@ static void label_current(Word menu)
         set_text(menu, 0x55, 1, world_name());
     }
 }
+/* The description panel has seven rows. Keep the footer on rows 5-7
+ * both before equipping the style and after switching control layouts. */
+#define WORLD_FOOTER "B站演示\nhttps://www.bilibili.com/video/BV1mTC2zKE12/\n本MOD完全免费，请勿购买。"
 static const char *control_description(void)
 {
-    if (!world_style_selected()) return "使用太刀时，可从攻击派生特殊纳刀与居合。";
-    return world_split_controls() ? "当前操作：世界\nX 切换到 GU\nR 收刀奔跑，ZR 使用气刃。"
-                                  : "当前操作：GU\nX 切换到世界\nR 沿用 GU 原有操作。";
+    if (!world_style_selected())
+        return "使用太刀时，可从攻击派生特殊纳刀与居合。\n装备世界风格后，按 X 切换操作。\n\n\n" WORLD_FOOTER;
+    return world_split_controls() ? "当前操作：世界\nX 切换到 GU\nR 收刀奔跑，ZR 使用气刃。\n\n" WORLD_FOOTER
+                                  : "当前操作：GU\nX 切换到世界\nR 沿用 GU 原有操作。\n\n" WORLD_FOOTER;
 }
+#undef WORLD_FOOTER
 static Word description(Word down, Word kind, Word row, Word page)
 {
     if (!installed || !box_controller || down != word(box_controller, 8) ||
@@ -57,7 +62,7 @@ static Word description(Word down, Word kind, Word row, Word page)
     /* Refresh the panel's native visibility and page state using a valid row.
      * The original has six-element description tables for this list. */
     Word result = original_description(down, kind, 0, page);
-    set_text(down, 2, 2, world_name());
+    set_text(down, 2, 2, "世界风格  by_幼刀CDD&GPT");
     set_text(down, 3, 2, control_description());
     return result;
 }

@@ -1,8 +1,8 @@
 {
-  "version": "v1.2-CDD.2",
+  "version": "v1.2-CDD.3",
   "runtime": "MHGU 1.4.0 / Windows MHGURecomp 0.21.0",
-  "package": "MHGU_WORLD_STYLE_v1.2-CDD.2_Recomp.zip",
-  "pc_sha256": "d4625d59a69d7e277174834a41006e350411cae73e411f64432d6a0d49238ca9",
+  "package": "MHGU_WORLD_STYLE_v1.2-CDD.3_Recomp.zip",
+  "pc_sha256": "2b48c9f35a9edf00c904fdc749595fd9c4938dd1ce502b69a414b1361134794b",
   "payload_sha256": {
     "MHGU_WORLD_STYLE/romfs/nativeNX/arc/forge/world_audio.arc": "6eb434845402cff98bcff4fbb9604a14bddbcb56cb2b290a498bfa647d7bab8f",
     "MHGU_WORLD_STYLE/romfs/nativeNX/arc/forge/world_simple_fx.arc": "154818431f00db45a3b0addb0294846cf2ab0227c0ff379255165a7e18158924",
@@ -15,7 +15,7 @@
     "MHGU_WORLD_STYLE/romfs/nativeNX/arc/weapon/w07/g08.arc": "1dac9ca0ad6b323c21558ce58fb3043f2276bfb3a63efebb0a387485f1fe14d0",
     "MHGU_WORLD_STYLE/romfs/nativeNX/arc/weapon/w07/g10.arc": "99728cb8d3402701290e881c5f17502cd1d3dda25e39c86f57fe398bad334624",
     "MHGU_WORLD_STYLE/romfs/nativeNX/arc/weapon/w07/g11.arc": "1025ad5695da8cc25219072a847399fb7d0ef0523a74c198b2b3427b10479a8f",
-    "MHGU_WORLD_STYLE/romfs/nativeNX/plugins/mhw_ls_rebuild.nro": "0a59ad7325c0c3381ed2715ac4877d4cc651e08171bab09d1aaee09016acc757",
-    "MHGU_WORLD_STYLE/说明.txt": "d7f05187c98d4464a5469f364bdab51654800a824a6cf128bdd24f76317e1b86"
+    "MHGU_WORLD_STYLE/romfs/nativeNX/plugins/mhw_ls_rebuild.nro": "4370ea2c5854d4b0c235bcf6d80a0daa66ca7c0fef0e37055ae44b3269206663",
+    "MHGU_WORLD_STYLE/说明.txt": "8259cec8fc07b21756469f25aa6117d1f79221a506a304099153d73458f1e1cd"
   }
 }
