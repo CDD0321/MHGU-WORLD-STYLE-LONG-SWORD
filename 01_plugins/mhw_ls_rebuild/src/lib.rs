@@ -23,7 +23,7 @@ fn main(){
     #[cfg(ml_world_fx_probe)]
     info!("[ml-rebuild] fx-probe-only=1 independent_entry_deploy=0");
     #[cfg(ml_world_presentation)]
-    info!("[ml-rebuild] World Style v1.2-Recomp / Iceborne stroke redraw 1");
+    info!("[ml-rebuild] World Style v1.2-CDD.2 / by_幼刀CDD&GPT 2026/12/13");
     #[cfg(all(ml_animation_preview,not(ml_attachment_preview)))]
     info!("[ml-rebuild] build=body-preview-1 scope=animation_probe combat_ready=0");
     #[cfg(ml_attachment_preview)]
@@ -34,6 +34,9 @@ fn main(){
     forge::install_hook!(base,sample_pad);
     info!("[ml-rebuild] installed independent World style");
 }
+
+#[cfg(ml_world_combat)]
+mod credit;
 
 #[cfg(ml_world_combat)]
 static GAUGE_GLOW: AtomicU32 = AtomicU32::new(0);
@@ -51,6 +54,7 @@ fn draw_gauge_glow() {
     use forge::sys::imgui::ImVec2;
     #[cfg(ml_world_presentation)]
     { mouth_flash::draw(); iai_line::draw(); attack_flash::draw(); }
+    credit::draw();
     let value = GAUGE_GLOW.swap(0, Ordering::Relaxed);
     if value == 0 { return; }
     let size = context::get_io().DisplaySize;

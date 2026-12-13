@@ -1,8 +1,12 @@
 # MHGU 世界风格太刀
 
+**本mod完全免费by_幼刀CDD&GPT**
+
+请从本仓库免费下载。选择「世界风格」时，右上角会显示这条免费声明。
+
 在《怪物猎人 XX / Generations Ultimate》的 Windows Recomp 版中，为太刀增加独立的「世界风格」。保留 GU 狩技，支持 GU 和《世界》两套按键。
 
-**[下载玩家安装包](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases/download/v1.2-CDD.1/MHGU_WORLD_STYLE_v1.2-CDD.1_Recomp.zip)**　·　[版本与源码](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases)　·　[构建说明](BUILD.txt)
+**[下载玩家安装包](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases/download/v1.2-CDD.2/MHGU_WORLD_STYLE_v1.2-CDD.2_Recomp.zip)**　·　[版本与源码](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases)　·　[构建说明](BUILD.txt)
 
 ## 安装
 

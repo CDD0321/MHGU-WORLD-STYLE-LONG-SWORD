@@ -15,6 +15,7 @@ with ZipFile(base) as z:
 for name,digest in manifest['payload_sha256'].items(): assert hashlib.sha256(files[name]).hexdigest()==digest
 files['MHGU_WORLD_STYLE/romfs/nativeNX/plugins/mhw_ls_rebuild.nro']=blob
 with ZipFile(out,'x',ZIP_DEFLATED,compresslevel=7) as z:
+ z.comment = "by_幼刀CDD&GPT 2026/12/13".encode("utf-8")
  for name,data in files.items(): z.writestr(name,data)
 with ZipFile(out) as z: assert z.testzip() is None and {n:z.read(n) for n in z.namelist()}==files
 print('Created',out,'SHA256',hashlib.sha256(out.read_bytes()).hexdigest())

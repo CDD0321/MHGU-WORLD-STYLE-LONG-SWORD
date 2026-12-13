@@ -100,6 +100,10 @@ static Word box_tick(Word box, Word b, Word c, Word d)
     unsigned state = word(box, 128), row = *byte_at(box, 25);
     unsigned world_row = row == WORLD_ROW;
     if (state == 1) {
+#if ML_WORLD_COMBAT
+        extern void ml_world_credit(void);
+        if (world_row) ml_world_credit();
+#endif
         Word pad = word(main_base, 0x188c670);
         if (pad && world_row && world_style_selected() && word(word(box,4),104)==0 &&
             (word(pad,27644) & 0x1000)) {

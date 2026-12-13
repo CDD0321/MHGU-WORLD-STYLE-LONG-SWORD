@@ -4,11 +4,11 @@ import hashlib, json, struct, sys, zipfile
 
 ROOT = Path(__file__).resolve().parent
 TABLES = [
-    ("MLAttachmentClip ml_attachment_clips[]", 203128, "III", 63),
-    ("float ml_attachment_samples[][14]", 244696, "14f", 5559),
-    ("unsigned char ml_attachment_selection[][2]", 233576, "BB", 5559),
-    ("signed char ml_attachment_weapon_motion[]", 228016, "b", 5559),
-    ("unsigned short ml_attachment_weapon_age[]", 216896, "H", 5559),
+    ("MLAttachmentClip ml_attachment_clips[]", 206736, "III", 63),
+    ("float ml_attachment_samples[][14]", 248304, "14f", 5559),
+    ("unsigned char ml_attachment_selection[][2]", 237184, "BB", 5559),
+    ("signed char ml_attachment_weapon_motion[]", 231624, "b", 5559),
+    ("unsigned short ml_attachment_weapon_age[]", 220504, "H", 5559),
 ]
 
 def fmt(v):
