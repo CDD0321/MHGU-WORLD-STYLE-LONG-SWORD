@@ -1,5 +1,9 @@
 # MHGU 世界风格太刀
 
+**[English guide · Installation, ZR controls & move list](README.en.md)**　·　[中文操作表](#操作)
+
+> **Want to use ZR?** Equip **World Style (世界风格)** at the Item Box first. Reopen the style list, highlight **世界风格**, and press **X** to switch between **GU (R)** and **World (ZR)**. Look for **当前操作：世界** in the left panel. [See the menu](docs/world-controls.png)
+
 **本mod完全免费by_幼刀CDD&GPT**
 
 请从本仓库免费下载。选择「世界风格」时，右上角会显示这条免费声明。
@@ -14,7 +18,8 @@
 
 1. 退出游戏，备份存档，将旧版世界太刀和其他替换太刀动作的 MOD 移出 `mods`。
 2. 下载 **Recomp.zip**，将其中的 `MHGU_WORLD_STYLE` 文件夹放进 `mods`。插件路径应为 `mods/MHGU_WORLD_STYLE/romfs/nativeNX/plugins/mhw_ls_rebuild.nro`。
-3. 启用 MOD，装备太刀，在装备箱选择「世界风格」。在该项按 **X** 切换操作方式。
+3. 启用 MOD，装备太刀，在道具箱的「更改风格·狩技」里选中并确认装备「世界风格」。
+4. 重新打开风格列表，光标停在「世界风格」上，按 **X** 切换。左侧第一行显示「当前操作：世界」时，气刃键是 **ZR**。再按一次 **X** 切回 GU，气刃键恢复为 **R**。
 
 卸载前先将太刀切回原生风格，保存并退出游戏，再移出本 MOD。
 
@@ -24,6 +29,7 @@
 
 | 动作 | GU 操作 | 世界操作 |
 | --- | --- | --- |
+| 持刀气刃斩 | R | ZR |
 | 收刀状态拔刀气刃斩 | 奔跑时 R + X + A | ZR |
 | 见切斩 | 攻击后 R + A | 攻击后 ZR + A |
 | 特殊纳刀 | 攻击后 R + B | 攻击后 ZR + B |
@@ -33,7 +39,7 @@
 
 白刃以上，气刃突刺命中后会起跳。可以按 X 提前下劈，也可以等待自动下劈。出刀时机会影响七段伤害在各部位的分布。
 
-## 这一版改了什么
+## 玩法特色
 
 - **动作与衔接**　调整基础攻击、气刃连段、袈裟斩、翻滚派生和收刀跑动，重新校准输入窗口、位移和转向。
 - **判定与手感**　调整动作值、卡肉和回气，重做气刃兜割的刀路采样与七段结算。
