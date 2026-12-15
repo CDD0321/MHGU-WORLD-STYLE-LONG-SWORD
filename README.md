@@ -10,7 +10,7 @@
 
 在《怪物猎人 XX / Generations Ultimate》的 Windows Recomp 版中，为太刀增加独立的「世界风格」。保留 GU 狩技，支持 GU 和《世界》两套按键。
 
-**[下载玩家安装包](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases/download/v1.2-CDD.3/MHGU_WORLD_STYLE_v1.2-CDD.3_Recomp.zip)**　·　[版本与源码](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases)　·　[构建说明](BUILD.txt)
+**[下载玩家安装包](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases/download/v1.3/MHGU_WORLD_STYLE_v1.3_Recomp.zip)**　·　[版本与源码](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases)　·　[构建说明](BUILD.txt)
 
 ## 安装
 

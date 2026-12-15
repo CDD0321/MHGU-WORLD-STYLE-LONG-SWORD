@@ -75,6 +75,32 @@ unsigned w_foresight_stage(unsigned source,const WEvent *event);
 unsigned w_action(unsigned move);
 unsigned w_guild_attack(unsigned action);
 unsigned w_guild_source(unsigned state,unsigned action,unsigned motion);
+/* Only verified native ground carriers. Slots 101/104 are reused on landing. */
+static inline unsigned w_ground_resist_source(unsigned action,unsigned motion)
+{
+    unsigned slot=motion-0x500;
+    if(slot==105 && action==4)return 105;
+    if((slot==105 || slot==112) && action==22)return 112;
+    if(slot==107 && (action==7 || action==25 || action==41))return 107;
+    if(slot==123 && action==22)return 118;
+    if(slot==126 && (action==20 || action==21))return 113;
+    if(slot==101 && (action==0 || action==3))return 101;
+    if(slot==102 && action==5)return 102;
+    if(slot==103 && action==8)return 103;
+    if(slot==128 && action==29)return 127;
+    if(slot==129 && action==28)return 128;
+    if(((action>=16 && action<=31) || (action>=48 && action<=50)) &&
+       ((slot>=W_SLOT_SPIRIT_I && slot<=W_SLOT_SPIRIT_STEP) || slot==W_SLOT_SPIRIT_STEP_ALT))
+        return w_guild_source(16,action,motion);
+    return 0;
+}
+static inline unsigned w_ground_resists(unsigned source,float frame)
+{
+    const WClip *clip=w_clip(source);
+    if(!clip || !(frame>=0 && frame<clip->length))return 0;
+    const WEvent *key=w_event(source,frame);
+    return key && (key->common & 0x02000000u);
+}
 unsigned w_guild_spirit_opener(unsigned action,unsigned motion,unsigned previous);
 unsigned w_private(unsigned state,unsigned action);
 void w_reset(WState *s);

@@ -1,6 +1,6 @@
 # MHGU World Style Long Sword
 
-[简体中文](README.md) · [Download the player ZIP](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases/download/v1.2-CDD.3/MHGU_WORLD_STYLE_v1.2-CDD.3_Recomp.zip) · [Releases and source](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases)
+[简体中文](README.md) · [Download the player ZIP](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases/download/v1.3/MHGU_WORLD_STYLE_v1.3_Recomp.zip) · [Releases and source](https://github.com/CDD0321/MHGU-WORLD-STYLE-LONG-SWORD/releases)
 
 This free mod brings the Long Sword moveset from *Monster Hunter World: Iceborne* to MHGU on Windows MHGURecomp. You can keep using GU Hunter Arts with either control layout. [Watch the gameplay demo on Bilibili](https://www.bilibili.com/video/BV1mTC2zKE12/).
 
@@ -25,7 +25,7 @@ In **World** controls, **R** sheathes your sword and lets you sprint. With your 
 ## Installation
 
 1. Close the game and back up your save. Move any other Long Sword moveset mods out of `mods` to avoid conflicts.
-2. Download **MHGU_WORLD_STYLE_v1.2-CDD.3_Recomp.zip** using the player link above. You only need this ZIP to play.
+2. Download **MHGU_WORLD_STYLE_v1.3_Recomp.zip** using the player link above. You only need this ZIP to play.
 3. Extract the entire `MHGU_WORLD_STYLE` folder into `mods`. Check that the plugin is at `mods/MHGU_WORLD_STYLE/romfs/nativeNX/plugins/mhw_ls_rebuild.nro`.
 4. Enable the mod, start the game, and follow the steps above to equip World Style.
 

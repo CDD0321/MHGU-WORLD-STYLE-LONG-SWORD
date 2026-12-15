@@ -218,12 +218,24 @@ static u32 (*world_original_hp)(void *,int,void *,u32);
 static float world_armor;
 static unsigned world_damage_depth;
 static unsigned world_super_depth;
+static unsigned world_ground_gap_depth;
 static u32 (*world_original_flinch_resist)(void *);
 static u32 world_flinch_resist(void *a)
 {
     /* GU 2ee508 asks this predicate only for its native light reactions.
      * Retain its subsequent KO, status and heavy-reaction decisions. */
     if(world_super_depth && a==(void *)(uptr)world.actor)return 1;
+    /* Native 248 -> 107 re-arms the GU attack timer to 120 frames.
+     * Mask only this timer for the current light-reaction query. Do not
+     * consume it, suppress the separate 2834 timer, or bypass skill tests. */
+    if(world_ground_gap_depth && a==(void *)(uptr)world.actor && real(a,0x2830)>0){
+        volatile float *timer=(volatile float *)((uptr)a+0x2830);
+        float saved=*timer;
+        *timer=0;
+        u32 result=world_original_flinch_resist(a);
+        *timer=saved;
+        return result;
+    }
     return world_original_flinch_resist(a);
 }
 #if ML_WORLD_PRESENTATION
@@ -255,19 +267,27 @@ static u32 world_damage(void *a)
     unsigned packet=byte(a,0x31e0),type=byte(a,0x3216);
     unsigned eligible=packet&&(int16_t)u16(a,0x321c)>=0&&world_counter_type(type);
     if(packet&&world.move)log_event("world_incoming",(u32)(uptr)a,world.source,(u32)real(a,FRAME),type|(eligible<<16));
-    unsigned super=0;
+    unsigned super=0,ground_resist=0,ground_source=0;
     if(eligible&&world.move&&world_bound&&u16(a,STATE)==16&&
        u16(a,ACTION)==w_action(world.move)&&u16(a,MOTION)==0x500+world.slot){
         float f=real(a,FRAME);const WEvent *e=w_event(world.source,f);
         /* Original PlMotionCommon::mFlag bit25 feeds player+8948 bit22.
          * Read the animation key at contact so recovery loses armor on time. */
-        super=world.move!=W_GROUND&&e&&(e->common&0x02000000u);
+        if(world.move==W_GROUND)ground_source=world.source;
+        else super=e&&(e->common&0x02000000u);
         unsigned iai=(world.move==W_SMALL||world.move==W_BIG)&&e&&(e->common&0x04000000u);
         unsigned foresight=world.move==W_FORESIGHT&&world.foresight_gauge&&f>=0&&f<45;
         if(iai||foresight){
             *(unsigned char *)((uptr)a+0x31e0)=0;
         }
     }
+    /* Native insertions use GU actions. Match both the action and its live
+     * slot. Never transfer a departing private clip's flag to the next move. */
+    if(eligible&&!world.move&&u16(a,STATE)==16){
+        ground_source=w_ground_resist_source(u16(a,ACTION),u16(a,MOTION));
+    }
+    if(ground_source)ground_resist=w_ground_resists(ground_source,real(a,FRAME));
+    unsigned ground_gap=ground_source&&!ground_resist&&real(a,FRAME)>=0;
     unsigned armored=eligible&&world_armor>0;
     /* Native collision37694c adds attack+56 to the pending signed halfword
      *3226. Damage2f38f8 feeds it to2f42d0 (KO accumulator2898, threshold50).
@@ -276,11 +296,16 @@ static u32 world_damage(void *a)
     unsigned incoming_stun=u16(a,0x3226),stun_before=word(a,0x2898);
     if(armored||super)*(uint16_t *)((uptr)a+0x3226)=0;
     if(super)log_event("world_super_hit",(u32)(uptr)a,world.source,(u32)real(a,FRAME),type);
-    world_super_depth+=super;
+    /* Ground moves only opt into GU's light-reaction predicate. Leave HP,
+     * KO, abnormal status and the counter armor timer alone. */
+    if(ground_resist)log_event("world_ground_resist",(u32)(uptr)a,ground_source,(u32)real(a,FRAME),type);
+    world_super_depth+=super+ground_resist;
+    world_ground_gap_depth+=ground_gap;
     world_damage_depth+=armored;
     u32 result=world_original_damage(a);
     world_damage_depth-=armored;
-    world_super_depth-=super;
+    world_super_depth-=super+ground_resist;
+    world_ground_gap_depth-=ground_gap;
     if(eligible&&incoming_stun)
         log_event("world_stun",(u32)(uptr)a,incoming_stun|(armored<<16)|(super<<17),stun_before,word(a,0x2898));
     return result;
@@ -1013,8 +1038,39 @@ static unsigned world_update(void *a,const MLObservation *b)
                            b->motion>=0x599&&b->motion<=0x59c));
     if(world_air_owner(a)||aerial_spirit)
         o.grounded=real(a,0x44)<=real(a,0x10f0)+1&&real(a,0x1014)<=0;
+    /* GU 119e938 normally polls vtable+26c for the current contact.
+     * The private ground driver replaces that update. Respect the native
+     * sharpness / hitzone / Mind's Eye result while the hit record is live.
+     * Stock LS requests 16:15 with 4000, which plays slot 221. */
+    if(o.contact && o.alive && o.grounded && o.state==16 && world_bound &&
+       world.actor==(u32)(uptr)a && world.epoch==o.base.epoch &&
+       world.move==W_GROUND && world.source==101 && world_hit==44 &&
+       b->native_action==w_action(W_GROUND) && b->motion==0x500+world.slot &&
+       byte(a,0x3025) && byte(a,0x3026)!=0xff){
+        unsigned result=((unsigned (*)(void *))(main_base+0x2a87a8))(a);
+        log_event("world_step_edge",world.source,byte(a,0x3026),result,(u32)real(a,FRAME));
+        if(result==0 && ((unsigned (*)(void *))(main_base+0x27bcd0))(a)){
+            world_commit(a,w_leave(&world));
+            world.controls=(WControls){0};
+            ++submitting;virtual_request(a,16,15,0x4000);--submitting;
+            log_event("world_step_rebound",u16(a,STATE),u16(a,ACTION),u16(a,MOTION),word(a,0x13f0));
+            return 1;
+        }
+    }
     if(o.contact&&!world_contact_seen){world_contact_seen=1;
         unsigned gain=world_basic_gain();
+        /* w03_00 #170 -> COL key 65 -> ATK 27 +176 = 0.10.
+         * Credit the confirmed sword hit once, before the jump. This is
+         * already in gauge points; do not apply the basic swing bonus. */
+        if(o.alive&&world.actor==(u32)(uptr)a&&world.epoch==o.base.epoch&&
+           world.move==W_THRUST&&world.source==170&&world_hit==65&&world_bound&&
+           o.state==16&&b->native_action==w_action(W_THRUST)&&b->motion==0x500+world.slot){
+            unsigned before=word(a,0x2780);
+            if(before<100)world_original_gauge_gain(a,10,0,0);
+            o.base.gauge=word(a,0x2780);
+            if(o.base.gauge>=100)world_normal_gauge_tenths=0;
+            log_event("world_thrust_gain",(u32)(uptr)a,before,o.base.gauge,world_hit);
+        }
         if(o.alive && gain)world_gauge_gain(a,gain,0,0);
         log_event("world_contact",(u32)(uptr)a,world.source,word(a,0x30d0),word(a,0x30cc));}
     if(world.actor!=(u32)(uptr)a||world.epoch!=o.base.epoch){
@@ -1130,6 +1186,7 @@ static unsigned world_install(void)
     if(!world_audio_install())return 0;
 #endif
     const u32 entries[][3]={
+        {0x2a87a8,0xe92d41f0u,0xe1a05000u},
         {0x2a8a88,0xe3032198u,0xe7900002u},
 #if ML_WORLD_INPUT_VM
         {0x2e9d54,0xe92d4ff0u,0xe28db01cu},
