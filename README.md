@@ -6,6 +6,8 @@
 
 **本mod完全免费by_幼刀CDD&GPT**
 
+**源码许可**　幼刀CDD 有权许可的原创代码和修改采用[木兰宽松许可证第 2 版](LICENSE)（MulanPSL-2.0）。上游代码、第三方依赖与游戏素材的权利归属见[许可范围](NOTICE.md)。
+
 请从本仓库免费下载，切勿购买。选择「世界风格」时，左上角会显示署名，右上角显示 GitHub 账号 **CDD0321**，说明框底部有 [B 站实机演示](https://www.bilibili.com/video/BV1mTC2zKE12/) 和免费声明。
 
 在《怪物猎人 XX / Generations Ultimate》的 Windows Recomp 版中，为太刀增加独立的「世界风格」。保留 GU 狩技，支持 GU 和《世界》两套按键。
@@ -48,7 +50,7 @@
 
 ## 开发与致谢
 
-基于坏実（[Akumi-xu](https://github.com/Akumi-xu)）的[世界风格太刀 v1.2](https://github.com/Akumi-xu/MHW-Long-Sword-Moveset-for-MHGU/releases/tag/v1.2) 二次开发。CDD 负责本版设计和实机调整，GPT / Codex 辅助开发。感谢参与测试和反馈的猎人。游戏及原始素材权利归 CAPCOM。
+本项目基于坏実（[Akumi-xu](https://github.com/Akumi-xu)）的[世界风格太刀 v1.2 源码](https://github.com/Akumi-xu/MHRS-Style-Long-Sword-for-MHGU-Recomp/tree/e2d7d21430db9526118eac789bfe2287fb3925f5) 二次开发。幼刀CDD（[CDD0321](https://github.com/CDD0321)）接手后续维护，负责本版设计和实机调整，GPT / Codex 辅助开发。感谢参与测试和反馈的猎人。游戏及原始素材权利归 CAPCOM。
 
 [插件源码](01_plugins/mhw_ls_rebuild/)使用 C 和 Rust。编译时需要同一版本的 Recomp 包恢复动作挂点数据。安装游戏时只需下载 Recomp 包。
 

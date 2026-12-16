@@ -4,6 +4,8 @@
 
 This free mod brings the Long Sword moveset from *Monster Hunter World: Iceborne* to MHGU on Windows MHGURecomp. You can keep using GU Hunter Arts with either control layout. [Watch the gameplay demo on Bilibili](https://www.bilibili.com/video/BV1mTC2zKE12/).
 
+**Source license** · Original code and changes that 幼刀CDD can license are available under the [Mulan Permissive Software License, Version 2](LICENSE) (MulanPSL-2.0). See [license scope](NOTICE.md#english) for upstream code, dependencies and game assets.
+
 ## How to switch between GU and World controls
 
 **Want Spirit Blade on ZR?** Equip World Style first, then press **X** on its menu entry to change the button layout.
@@ -59,6 +61,6 @@ With a white, yellow, or red Spirit Gauge, landing Spirit Thrust launches you in
 
 ## Credits and source
 
-**This mod is free.** Developed by 幼刀CDD with assistance from GPT / Codex, based on [Akumi-xu's World Style Long Sword v1.2](https://github.com/Akumi-xu/MHW-Long-Sword-Moveset-for-MHGU/releases/tag/v1.2). Thanks to everyone who tested the mod and shared feedback. The game and original assets belong to CAPCOM.
+**This mod is free.** [幼刀CDD (CDD0321)](https://github.com/CDD0321) took over maintenance of [Akumi-xu's World Style Long Sword v1.2](https://github.com/Akumi-xu/MHRS-Style-Long-Sword-for-MHGU-Recomp/tree/e2d7d21430db9526118eac789bfe2287fb3925f5) and developed this version with assistance from GPT / Codex. Thanks to everyone who tested the mod and shared feedback. The game and original assets belong to CAPCOM.
 
 The [plugin source](01_plugins/mhw_ls_rebuild/) uses C and Rust. To build it, download the matching Source and Recomp ZIPs from the same release. The [build instructions in Chinese](BUILD.txt) explain how to recover the animation attachment data.
